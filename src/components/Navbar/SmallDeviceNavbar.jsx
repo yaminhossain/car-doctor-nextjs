@@ -12,6 +12,7 @@ const SmallDeviceNavbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState(null);
   const clientOnlyUser = useSession();
+
   const navbarHandler = () => {
     setIsOpen(!isOpen);
     // console.log("Navbar Clicked", isOpen);
@@ -29,8 +30,11 @@ const SmallDeviceNavbar = () => {
 
   // Fetching user data
   useEffect(() => {
-    axios.get("/api/users").then((data) => setUser(data));
-  }, []);
+    // console.log("Fetching data....");
+    axios.get("http://localhost:3000/api/users").then((data) => {
+      setUser(data);
+    });
+  }, [clientOnlyUser?.data?.user]);
 
   return (
     <div className="block lg:hidden px-4 lg:px-0">
@@ -67,7 +71,7 @@ const SmallDeviceNavbar = () => {
               </li>
             ))}
           </ul>
-          {clientOnlyUser && (
+          {clientOnlyUser?.status === "authenticated" && (
             <>
               <div className="px-7 w-full" onClick={() => navbarHandler()}>
                 <SignOutButton></SignOutButton>

@@ -1,12 +1,14 @@
 import Card from "@/components/Card/Card";
-import { service } from "./fakeData";
 import HomePageSectionHeadings from "@/components/HomePageSectionHeadings/HomePageSectionHeadings";
+import getServicesData from "@/lib/getServicesData";
+import Link from "next/link";
 
 const HomeServiceSection = async () => {
   // styling rating
   const ratingStyle = {
     display: "none",
   };
+  const service = await getServicesData(6);
 
   return (
     <section className="my-4 md:my-8 px-2 md:px-4">
@@ -28,9 +30,11 @@ const HomeServiceSection = async () => {
           ></Card>
         ))}
       </div>
-      <button className="button-outline-red mt-5 mx-auto block">
-        More Services
-      </button>
+      <Link href={"/services"}>
+        <button className="button-outline-red mt-5 mx-auto block">
+          More Services
+        </button>
+      </Link>
     </section>
   );
 };

@@ -23,10 +23,10 @@ export default function RootLayout({ children }) {
       <body className={`${inter.className} relative`}>
         <AuthProvider>
           <Navbar></Navbar>
+          <main className="max-w-7xl mx-auto pt-20">{children}</main>
+          <ToastContainer></ToastContainer>
+          <Footer></Footer>
         </AuthProvider>
-        <main className="max-w-7xl mx-auto pt-20">{children}</main>
-        <ToastContainer></ToastContainer>
-        <Footer></Footer>
       </body>
     </html>
   );

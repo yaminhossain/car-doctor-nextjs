@@ -38,6 +38,7 @@ const SignInPageForm = () => {
       if (result.ok) {
         reset();
         router.push("/");
+        router.refresh();
       } else {
         toast.error("Log in failed", {
           closeOnClick: true,
@@ -89,7 +90,7 @@ const SignInPageForm = () => {
       {/* -----Google reCaptcha-------------- */}
       <div className="mb-2">
         <ReCAPTCHA
-          sitekey="6LeWCSsrAAAAAFdHMcXLSgZ2KKh0Q7GAmTMLkZOW"
+          sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
           onChange={captchaHandler}
           onExpired={captchaHandler}
         />

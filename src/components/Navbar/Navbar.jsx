@@ -15,6 +15,7 @@ const Navbar = async () => {
   // Serializing data in the server side for sending the data to client side as a props. We can also use spread operation like, {...user}
   // const serializedUser = user ? { user: user?.user } : null;
   const userInformation = await userData(serverOnlyUser?.user?.id);
+
   return (
     <div className="fixed w-full z-40 ">
       <nav className="flex justify-between items-center max-w-7xl mx-auto py-2 px-2 shadow-xs bg-white ">
