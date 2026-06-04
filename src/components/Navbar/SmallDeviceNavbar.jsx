@@ -31,7 +31,8 @@ const SmallDeviceNavbar = () => {
   // Fetching user data
   useEffect(() => {
     // console.log("Fetching data....");
-    axios.get("http://localhost:3000/api/users").then((data) => {
+    // axios.get("http://localhost:3000/api/users").then((data) => {
+    axios.get("https://car-doctor-nextjs-xi.vercel.app/api/users").then((data) => {
       setUser(data);
     });
   }, [clientOnlyUser?.data?.user]);
